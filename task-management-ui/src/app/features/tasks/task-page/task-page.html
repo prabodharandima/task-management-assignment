@@ -1,0 +1,31 @@
+<div class="task-page">
+  <header class="page-header">
+    <div class="header-row">
+      <h1>Task Management Dashboard</h1>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="message success" *ngIf="message">{{ message }}</div>
+  <div class="message error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="task-layout">
+    <div class="left-panel">
+      <app-task-list
+        [tasks]="tasks"
+        [isLoading]="isLoading"
+        (editTask)="onEditTask($event)"
+        (deleteTask)="onDeleteTask($event)"
+        (completeTask)="onCompleteTask($event)">
+      </app-task-list>
+    </div>
+
+    <div class="right-panel">
+      <app-task-form
+        [selectedTask]="selectedTask"
+        (saveTask)="onSaveTask($event)"
+        (clearForm)="onClearSelection()">
+      </app-task-form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #125ca1;
+}
+
+button.secondary {
+  background: #757575;
+}
+
+button.secondary:hover {
+  background: #5c5c5c;
+}
+
+small {
+  color: red;
+}

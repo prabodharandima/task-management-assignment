@@ -1,0 +1,51 @@
+<h2>Task List</h2>
+
+<div class="toolbar">
+  <input type="text" placeholder="Search tasks..." [(ngModel)]="searchText" />
+
+  <select [(ngModel)]="statusFilter">
+    <option value="All">All</option>
+    <option value="Completed">Completed</option>
+    <option value="Pending">Pending</option>
+  </select>
+
+  <select [(ngModel)]="sortBy">
+    <option value="createdAt">Newest</option>
+    <option value="title">Title</option>
+    <option value="priority">Priority</option>
+    <option value="dueDate">Due Date</option>
+  </select>
+</div>
+
+<div *ngIf="isLoading">Loading tasks...</div>
+
+<div *ngIf="!isLoading && filteredTasks.length === 0" class="empty-state">
+  No tasks found. Try changing the filter or add a new task.
+</div>
+
+<ul class="task-items" *ngIf="!isLoading && filteredTasks.length > 0">
+  <li *ngFor="let task of filteredTasks" [class.completed]="task.isCompleted">
+    <div class="task-header">
+      <strong>{{ task.title }}</strong>
+      <span class="priority">Priority: {{ task.priority }}</span>
+    </div>
+
+    <p>{{ task.description || 'No description' }}</p>
+
+    <div class="task-meta">
+      <span>Due: {{ task.dueDate ? (task.dueDate | date:'yyyy-MM-dd') : 'N/A' }}</span>
+      <span>Status: {{ task.isCompleted ? 'Completed' : 'Pending' }}</span>
+    </div>
+
+    <div class="task-actions">
+      <button type="button" (click)="onEdit(task)">Edit</button>
+      <button type="button" (click)="onDelete(task.id)">Delete</button>
+      <button
+        type="button"
+        *ngIf="!task.isCompleted"
+        (click)="onComplete(task.id)">
+        Complete
+      </button>
+    </div>
+  </li>
+</ul>
